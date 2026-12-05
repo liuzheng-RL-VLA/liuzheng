@@ -19,6 +19,7 @@ assets/
   robustness.png          # legacy thesis figure (unused)
 README.md
 .nojekyll
+code/                     # TQC project code (code only: no datasets, checkpoints or logs)
 ```
 
 The MPC card photo is by **Tiesto1306**, licensed **CC BY-SA 4.0**, via Wikimedia Commons.
@@ -27,7 +28,7 @@ The attribution is kept in the footer; no credit badge is drawn on the image.
 Sections:
 
 - Hero: avatar, greeting, positioning, email, phone
-- 个人项目: RL racing (including a VLA extension section in the detail dialog), hierarchical iLMPC
+- 个人项目: RL racing (TQC results figures and a VLA multimodal policy section in the detail dialog), hierarchical iLMPC
 - 开源贡献: assetto_corsa_gym fork, reproduced baselines
 - 经历: education, thesis, internship, projects
 - 技术栈: RL, perception, control, engineering, languages
