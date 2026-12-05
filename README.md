@@ -41,7 +41,7 @@ Language: Chinese by default, `EN` button in the navigation switches every text 
 - Copy: edit `index.html`; keep `data-en` in sync when changing Chinese text.
 - Theme: `:root` and `:root[data-theme="dark"]` at the top of the `<style>` block.
 - Images: replace `assets/avatar.jpg`, `assets/rl.png` or `assets/mpc.jpg`.
-- RL project link: the card points to `https://github.com/3148033924-collab/assetto-corsa-tqc`; change it if the repository gets another name.
+- RL project link: the card and dialog point to `https://github.com/liuzheng-RL-VLA/RL-VLA-end-to-end-control`; change them if the repository gets another name. The `code/` folder is the staging copy for that repo and is not part of the site upload.
 - Photo credit: update the footer and the credit badge on the MPC card if the image changes.
 
 ## Publish on GitHub Pages
