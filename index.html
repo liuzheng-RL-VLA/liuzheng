@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zheng Liu — Reinforcement Learning for Autonomous Racing</title>
+<meta name="description" content="Zheng Liu, M.Sc. Automotive Systems at TU Berlin. Vision-based reinforcement learning for autonomous racing, asymmetric actor–critic, TQC and VLA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F6F1E6'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' text-anchor='middle' fill='%23171512'%3EZ%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F1E6;
+  --paper-2:#EFE7D6;
+  --ink:#171512;
+  --muted:#6D6457;
+  --line:#D7CDB9;
+  --accent:#AE3A2C;
+  --accent-ink:#7E2A20;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --max:1180px;
+  --gutter:clamp(1.25rem,4vw,4rem);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  pointer-events:none;
+  opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.hero>*,.card--wide>*,.cards-2>*,.about-grid>*,.timeline li>*{min-width:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+
+/* head */
+.site-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.4rem var(--gutter);
+  border-bottom:1px solid var(--line);
+  font-size:.86rem;letter-spacing:.02em;
+}
+.mark{font-family:var(--serif);font-size:1.45rem;text-decoration:none;letter-spacing:.02em}
+.mark span{color:var(--accent);padding:0 .1em}
+.site-head nav{display:flex;gap:1.4rem}
+.site-head nav a{text-decoration:none;color:var(--muted)}
+.site-head nav a:hover{color:var(--ink)}
+.gh{text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:.1rem}
+
+/* hero */
+.hero{
+  max-width:var(--max);margin:0 auto;padding:clamp(3rem,7vw,6.5rem) var(--gutter) clamp(2rem,5vw,4rem);
+  display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,5rem);
+  align-items:end;
+}
+.eyebrow{
+  margin:0 0 1.4rem;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);
+}
+.hero h1{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(4.6rem,11vw,9.2rem);
+  line-height:.86;letter-spacing:-.045em;
+  margin:0;
+}
+.hero h1 .cn{
+  display:block;font-family:var(--sans);font-size:.16em;letter-spacing:.4em;
+  color:var(--muted);margin-top:1.1em;font-weight:500;
+}
+.role{
+  font-family:var(--serif);font-size:clamp(1.35rem,2.2vw,1.9rem);
+  line-height:1.25;margin:1.6rem 0 1rem;max-width:24ch;
+}
+.lede{max-width:46ch;color:var(--muted);margin:0 0 2rem;font-size:1.02rem}
+.proofs{list-style:none;display:flex;gap:2.4rem;padding:0;margin:0 0 2.2rem;flex-wrap:wrap}
+.proofs li{display:flex;flex-direction:column;gap:.15rem}
+.proofs strong{font-family:var(--serif);font-size:1.55rem;font-weight:500;letter-spacing:-.02em}
+.proofs span{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cta-row{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;text-decoration:none;background:var(--ink);color:var(--paper);
+  padding:.95rem 1.6rem;font-size:.9rem;letter-spacing:.03em;
+  border:1px solid var(--ink);
+}
+.btn:hover{background:var(--accent);border-color:var(--accent)}
+.link{text-decoration:none;border-bottom:1px solid var(--accent);color:var(--accent-ink);padding-bottom:.15rem;font-size:.95rem}
+
+.hero-fig{margin:0}
+.hero-fig img{
+  width:100%;border:1px solid var(--line);
+  filter:saturate(.85) contrast(.96);
+  background:#fff;
+}
+.hero-fig figcaption{
+  margin-top:.7rem;font-size:.78rem;color:var(--muted);letter-spacing:.03em;
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem;
+}
+
+/* proof strip */
+.proof-strip{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.proof-strip div{
+  padding:1.6rem var(--gutter);border-left:1px solid var(--line);
+  display:flex;flex-direction:column;gap:.2rem;
+}
+.proof-strip div:first-child{border-left:0}
+.proof-strip .k{font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2.2rem);letter-spacing:-.02em}
+.proof-strip .v{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* sections */
+.section{max-width:var(--max);margin:0 auto;padding:clamp(3rem,6vw,5.5rem) var(--gutter)}
+.sec-head{
+  display:grid;grid-template-columns:4rem 1fr;gap:1rem;
+  align-items:baseline;margin-bottom:clamp(2rem,4vw,3.5rem);
+  border-top:1px solid var(--ink);padding-top:1.1rem;
+}
+.sec-head .num{font-size:.78rem;letter-spacing:.14em;color:var(--accent)}
+.sec-head h2{
+  font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4.6vw,3.6rem);
+  line-height:1;letter-spacing:-.03em;margin:0;
+}
+.sec-head p{grid-column:2;margin:.6rem 0 0;color:var(--muted);max-width:52ch}
+
+/* cards */
+.card{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.card--wide{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:start}
+.card-media img{border:1px solid var(--line);background:#fff}
+.kicker{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 .5rem}
+.card h3{
+  font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,2.6vw,2.1rem);
+  line-height:1.1;letter-spacing:-.02em;margin:0 0 .8rem;
+}
+.card p{color:var(--muted);margin:0 0 1rem;max-width:58ch}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:0 0 1rem}
+.tags li{font-size:.72rem;letter-spacing:.04em;border:1px solid var(--line);padding:.25rem .55rem;color:var(--ink)}
+.metrics{font-family:var(--serif);font-size:1.05rem;color:var(--ink)!important;letter-spacing:.01em}
+.card a.more{text-decoration:none;border-bottom:1px solid var(--accent);color:var(--accent-ink);font-size:.9rem}
+.cards-2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem)}
+.card--open{margin-top:2.6rem}
+
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{
+  display:grid;grid-template-columns:11.5rem 1fr;gap:2rem;
+  padding:1.5rem 0;border-top:1px solid var(--line);
+}
+.timeline li:first-child{border-top:0;padding-top:0}
+.timeline .when{font-size:.8rem;letter-spacing:.06em;color:var(--muted);padding-top:.35rem}
+.timeline h3{font-family:var(--serif);font-weight:400;font-size:1.28rem;margin:0 0 .3rem;letter-spacing:-.01em}
+.timeline p{margin:0;color:var(--muted);max-width:62ch;font-size:.98rem}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,5rem)}
+.bio{font-family:var(--serif);font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.45;margin:0;letter-spacing:-.01em}
+.skills h3{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 .8rem}
+.skills dl{margin:0;display:grid;grid-template-columns:7.5rem 1fr;gap:.55rem 1rem;font-size:.95rem}
+.skills dt{color:var(--muted)}
+.skills dd{margin:0}
+
+/* contact */
+.contact{
+  border-top:1px solid var(--ink);
+  padding:clamp(4rem,9vw,7rem) var(--gutter) clamp(3rem,6vw,5rem);
+  max-width:var(--max);margin:0 auto;
+}
+.contact .eyebrow{color:var(--accent)}
+.contact h2{
+  font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.5vw,3.4rem);
+  line-height:1.05;letter-spacing:-.03em;margin:0 0 2rem;max-width:20ch;
+}
+.mail{
+  display:inline-block;font-family:var(--serif);font-size:clamp(1.3rem,3vw,2.2rem);
+  text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:.2rem;
+}
+.contact-links{display:flex;gap:2rem;margin-top:2.2rem;font-size:.9rem;color:var(--muted);flex-wrap:wrap}
+.contact-links a{text-decoration:none;border-bottom:1px solid var(--line)}
+.contact-links a:hover{border-color:var(--ink);color:var(--ink)}
+
+footer{
+  max-width:var(--max);margin:0 auto;padding:1.4rem var(--gutter) 2.4rem;
+  border-top:1px solid var(--line);display:flex;justify-content:space-between;
+  color:var(--muted);font-size:.78rem;letter-spacing:.03em;gap:1rem;flex-wrap:wrap;
+}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;align-items:start}
+  .hero h1{font-size:clamp(4rem,18vw,6.5rem)}
+  .proof-strip{grid-template-columns:1fr 1fr}
+  .proof-strip div:nth-child(3){border-left:0}
+  .proof-strip div:nth-child(n+3){border-top:1px solid var(--line)}
+  .card--wide,.cards-2,.about-grid{grid-template-columns:1fr}
+  .timeline li{grid-template-columns:1fr;gap:.4rem}
+  .sec-head{grid-template-columns:2.5rem 1fr}
+}
+@media (max-width:560px){
+  .site-head nav{display:none}
+  .proofs{gap:1.4rem}
+  .proof-strip{grid-template-columns:1fr}
+  .proof-strip div{border-left:0;border-top:1px solid var(--line)}
+  .proof-strip div:first-child{border-top:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="mark" href="#top">ZL<span>.</span></a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="gh" href="https://github.com/dasGringuen/assetto_corsa_gym" target="_blank" rel="noopener">GitHub ↗</a>
+</header>
+
+<main id="main">
+
+  <!-- 1. HERO -->
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow">M.Sc. Automotive Systems · TU Berlin</p>
+      <h1>Zheng<br>Liu<span class="cn">刘铮</span></h1>
+      <p class="role">Reinforcement learning for autonomous racing &amp; VLA.</p>
+      <p class="lede">I train vision-based agents that race at the limit from a single front-view image and the car's own state — no global map, no localisation — and take them from pretraining to a 10 ms TensorRT deployment.</p>
+      <ul class="proofs">
+        <li><strong>85.03 s</strong><span>TQC best lap</span></li>
+        <li><strong>41,793</strong><span>image–label pairs</span></li>
+        <li><strong>10 ms</strong><span>TensorRT at 25 Hz</span></li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn" href="#work">Selected work</a>
+        <a class="link" href="mailto:18511460735@163.com">Get in touch ↗</a>
+      </div>
+    </div>
+    <figure class="hero-fig">
+      <img src="assets/track.png" alt="Top-down map of the Circuit de Barcelona-Catalunya used in the simulator.">
+      <figcaption><span>Circuit de Barcelona-Catalunya</span><span>4.59 km · Assetto Corsa</span></figcaption>
+    </figure>
+  </section>
+
+  <!-- 2. PROOF STRIP -->
+  <section class="proof-strip" aria-label="Key results">
+    <div><span class="k">85.03 s</span><span class="v">Best lap · TQC</span></div>
+    <div><span class="k">+9.3%</span><span class="v">Faster than DDPG</span></div>
+    <div><span class="k">12 laps</span><span class="v">Zero off-track · 3 attempts</span></div>
+    <div><span class="k">10 ms</span><span class="v">Per frame · 25 Hz closed loop</span></div>
+  </section>
+
+  <!-- 3. SELECTED WORK -->
+  <section class="section" id="work">
+    <header class="sec-head">
+      <span class="num">01</span>
+      <h2>Selected work</h2>
+      <p>Three projects at the same question from different sides: how a car should perceive, decide and act at the limit of grip.</p>
+    </header>
+
+    <article class="card card--wide">
+      <div class="card-media">
+        <img src="assets/speed_profiles.png" alt="Speed profiles of TQC, SAC, DDPG, MPC and the AI driver along the Barcelona circuit.">
+      </div>
+      <div class="card-body">
+        <p class="kicker">Master's thesis · 2026</p>
+        <h3>Vision-based end-to-end racing with TQC</h3>
+        <p>A 64×64 front-view image and a 25-D vehicle state drive steering, throttle and brake. A geometry-supervised backbone is pretrained on 41,793 image–label pairs; an asymmetric actor–critic is then trained with DDPG, SAC and TQC under one budget. The critic sees global track geometry only during training, so the deployed policy runs without a map.</p>
+        <ul class="tags">
+          <li>PyTorch</li><li>TQC</li><li>SAC</li><li>DDPG</li><li>Assetto Corsa</li><li>TensorRT</li>
+        </ul>
+        <p class="metrics">85.03 s TQC · 87.14 s SAC · 93.77 s DDPG · 8.74 s gap to DDPG</p>
+        <a class="more" href="https://github.com/dasGringuen/assetto_corsa_gym" target="_blank" rel="noopener">Code on GitHub ↗</a>
+      </div>
+    </article>
+
+    <div class="cards-2">
+      <article class="card">
+        <p class="kicker">Research project · 2025–2026</p>
+        <h3>Hierarchical iLMPC racing control</h3>
+        <p>An upper layer generates the reference path; a 25 Hz lower layer handles speed planning and trajectory tracking. The QP is solved in 8.3 ms on the vehicle model, including combined-slip tyres and steering-rate limits.</p>
+        <ul class="tags"><li>MPC</li><li>QP</li><li>Trajectory optimisation</li><li>Assetto Corsa</li></ul>
+        <p class="metrics">88.74 s lap · 0.43 m lateral error · 312 km/h</p>
+      </article>
+
+      <article class="card">
+        <p class="kicker">Internship · 2025</p>
+        <h3>Autonomous driving intern · TuSimple (Apollo 4.0)</h3>
+        <p>Lane-level planning and BEV embeddings for an autonomous driving stack; built imitation-learning and data-loop tooling, and ran VLA / multimodal experiments with SFT and preference-based post-training. Scenario mining, labelling and bad-case analysis fed high-value samples back into training.</p>
+        <ul class="tags"><li>BEV</li><li>Imitation learning</li><li>VLA</li><li>SFT</li><li>RLHF / DPO</li></ul>
+      </article>
+    </div>
+
+    <article class="card card--open">
+      <p class="kicker">Open source &amp; reproduced work</p>
+      <h3>Built on assetto_corsa_gym</h3>
+      <p>The simulator stack is a fork of <a href="https://github.com/dasGringuen/assetto_corsa_gym" target="_blank" rel="noopener">assetto_corsa_gym</a>. My working branch adds asymmetric observations (25-D actor, 552-D critic), 531-D course points, a phase-1 visual backbone and the TQC quantile critic; the DDPG, SAC, TQC and iLMPC baselines were reproduced from the reference theses and compared under one evaluation protocol.</p>
+      <a class="more" href="https://github.com/dasGringuen/assetto_corsa_gym" target="_blank" rel="noopener">Repository ↗</a>
+    </article>
+  </section>
+
+  <!-- 4. EXPERIENCE -->
+  <section class="section" id="experience">
+    <header class="sec-head">
+      <span class="num">02</span>
+      <h2>Experience</h2>
+    </header>
+    <ol class="timeline">
+      <li>
+        <span class="when">2026.04 – 2026.11</span>
+        <div>
+          <h3>Master's thesis · Vision-based RL for autonomous racing</h3>
+          <p>TU Berlin. Geometry-supervised visual pretraining, asymmetric actor–critic, TQC/SAC/DDPG comparison, lap-time decomposition and a completion test; ONNX/TensorRT deployment.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">2025.09 – 2026.03</span>
+        <div>
+          <h3>Research project · Hierarchical iLMPC racing control</h3>
+          <p>Path planning and 25 Hz tracking control at the limit; QP-based solver, tyre and steering-rate constraints, closed-loop evaluation in Assetto Corsa.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">2025.06 – 2025.08</span>
+        <div>
+          <h3>Autonomous driving intern · TuSimple (Apollo 4.0)</h3>
+          <p>Lane-level planning, BEV features, imitation learning and data-loop tooling; VLA and multimodal post-training experiments.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">2024.10 – 2027.01</span>
+        <div>
+          <h3>M.Sc. Automotive Systems · TU Berlin</h3>
+          <p>Automated driving and control. GPA 2.3 on the German scale (1.0 best).</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">2020.09 – 2024.06</span>
+        <div>
+          <h3>B.Eng. Vehicle Engineering · Beijing Institute of Technology</h3>
+          <p>Vehicle dynamics, electronics and control. GPA 3.4 / 4.0.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 5. ABOUT -->
+  <section class="section" id="about">
+    <header class="sec-head">
+      <span class="num">03</span>
+      <h2>About</h2>
+    </header>
+    <div class="about-grid">
+      <p class="bio">From vehicle engineering to reinforcement learning, with a soft spot for the last few tenths. I care about agents that are fast, stable and deployable — and about the engineering that makes the difference: observation design, reward shaping, evaluation protocol and inference latency.</p>
+      <div class="skills">
+        <h3>Toolkit</h3>
+        <dl>
+          <dt>RL</dt><dd>TQC, SAC, DDPG; PPO / GRPO prototypes</dd>
+          <dt>Perception</dt><dd>CNN pretraining, multimodal fusion</dd>
+          <dt>Systems</dt><dd>PyTorch, CUDA, ONNX / TensorRT</dd>
+          <dt>Code</dt><dd>Python, C/C++, MATLAB / Simulink</dd>
+          <dt>Languages</dt><dd>Chinese (native), English (CET-6), German (C1)</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CONTACT -->
+  <section class="contact" id="contact">
+    <p class="eyebrow">04 — Contact</p>
+    <h2>Let's talk about racing, RL or VLA.</h2>
+    <a class="mail" href="mailto:18511460735@163.com">18511460735@163.com</a>
+    <div class="contact-links">
+      <a href="https://github.com/dasGringuen/assetto_corsa_gym" target="_blank" rel="noopener">GitHub ↗</a>
+      <span>Berlin, Germany</span>
+      <span>Open to autonomous driving, RL and VLA roles</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 Zheng Liu</span>
+  <span>Single-file HTML · images from the thesis</span>
+</footer>
+
+</body>
+</html>
