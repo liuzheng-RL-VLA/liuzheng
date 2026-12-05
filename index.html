@@ -65,11 +65,11 @@ button{font:inherit}
 .nav-links{display:flex;align-items:center;gap:1.25rem;font-size:.86rem;color:var(--muted)}
 .nav-links a{text-decoration:none;padding:.2rem 0;border-bottom:1px solid transparent}
 .nav-links a:hover{color:var(--text);border-color:var(--accent)}
-.nav-actions{display:flex;align-items:center;gap:.6rem}
+.nav-actions{display:flex;align-items:center;gap:.55rem}
 .icon-btn{
-  width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+  height:34px;min-width:34px;padding:0 .55rem;border-radius:999px;border:1px solid var(--line);
   background:var(--surface);color:var(--text);cursor:pointer;
-  display:flex;align-items:center;justify-content:center;font-size:.95rem;
+  display:flex;align-items:center;justify-content:center;font-size:.78rem;letter-spacing:.04em;
 }
 .icon-btn:hover{border-color:var(--accent);color:var(--accent)}
 .gh-link{font-size:.82rem;text-decoration:none;color:var(--muted);border-bottom:1px solid var(--line)}
@@ -77,7 +77,7 @@ button{font:inherit}
 
 /* hero */
 .hero{
-  max-width:var(--max);margin:0 auto;padding:4.6rem 1.4rem 3.6rem;
+  max-width:var(--max);margin:0 auto;padding:4.6rem 1.4rem 3.4rem;
   text-align:center;position:relative;
 }
 .hero::before{
@@ -85,10 +85,9 @@ button{font:inherit}
   background:radial-gradient(60% 100% at 50% 0,var(--accent-soft),transparent 70%);
   pointer-events:none;z-index:-1;
 }
-.avatar{
-  width:118px;height:118px;border-radius:50%;margin:0 auto 1.3rem;
-  border:4px solid var(--surface);box-shadow:var(--shadow);
-  background:url("assets/rl.png") center 62%/175% no-repeat;
+.portrait{
+  width:200px;height:auto;margin:0 auto 1.4rem;display:block;
+  border-radius:16px;border:4px solid var(--surface);box-shadow:var(--shadow);
 }
 .hero h1{
   font-family:"Noto Sans SC",var(--sans);
@@ -96,9 +95,11 @@ button{font:inherit}
   letter-spacing:-.02em;margin:0 0 .9rem;line-height:1.2;
 }
 .hero h1 em{font-style:normal;color:var(--accent)}
-.hero .lines{color:var(--muted);font-size:.98rem;line-height:1.9;margin:0 auto;max-width:44rem}
+.hero .lines{color:var(--muted);font-size:.98rem;line-height:1.9;margin:0 auto;max-width:46rem}
 .hero .lines strong{color:var(--text);font-weight:500}
-.hero .mail{margin-top:1.3rem;display:inline-block;font-size:.9rem;color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);padding-bottom:.1rem}
+.hero .contact-line{margin-top:1.2rem;display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;font-size:.88rem}
+.hero .contact-line a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent);padding-bottom:.08rem}
+.hero .seeking{margin:1.1rem 0 0;font-size:.8rem;letter-spacing:.04em;color:var(--muted)}
 
 /* sections */
 .section{max-width:var(--max);margin:0 auto;padding:3.6rem 1.4rem}
@@ -127,10 +128,7 @@ button{font:inherit}
 }
 .card-body{padding:1.25rem 1.35rem 1.35rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
 .kicker{font-size:.72rem;letter-spacing:.08em;color:var(--accent);font-weight:600}
-.card h3{
-  font-family:"Noto Sans SC",var(--sans);font-size:1.18rem;font-weight:700;
-  margin:0;line-height:1.35;
-}
+.card h3{font-family:"Noto Sans SC",var(--sans);font-size:1.18rem;font-weight:700;margin:0;line-height:1.35}
 .card p{margin:0;color:var(--muted);font-size:.9rem}
 .tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.2rem}
 .tags span{
@@ -143,8 +141,10 @@ button{font:inherit}
   font-size:.84rem;font-weight:500;cursor:pointer;text-align:left;width:fit-content;
 }
 .card .more:hover{text-decoration:underline}
+.card .repo{margin-top:.15rem;font-size:.8rem;color:var(--muted);text-decoration:none;width:fit-content;border-bottom:1px solid var(--line)}
+.card .repo:hover{color:var(--accent);border-color:var(--accent)}
 
-/* open source (text cards) */
+/* open source */
 .os-card{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
   padding:1.4rem 1.45rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.5rem;
@@ -205,6 +205,7 @@ dialog::backdrop{background:rgba(8,12,20,.55);backdrop-filter:blur(3px)}
 .dialog-body ul{margin:.5rem 0 0;padding-left:1.15rem}
 .dialog-body li{margin:.25rem 0}
 .dialog-body .result{color:var(--text);font-weight:500}
+.dialog-body .repo{display:inline-block;margin-top:.7rem;color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
 .close{border:0;background:none;font-size:1.3rem;line-height:1;color:var(--muted);cursor:pointer;padding:.2rem}
 .close:hover{color:var(--text)}
 
@@ -212,7 +213,7 @@ dialog::backdrop{background:rgba(8,12,20,.55);backdrop-filter:blur(3px)}
   .grid-2,.stack-grid{grid-template-columns:1fr}
   .nav-links a:nth-child(4),.nav-links a:nth-child(5){display:none}
   .hero{padding-top:3.4rem}
-  .avatar{width:96px;height:96px}
+  .portrait{width:170px}
 }
 @media (max-width:560px){
   .nav-links{display:none}
@@ -227,34 +228,38 @@ dialog::backdrop{background:rgba(8,12,20,.55);backdrop-filter:blur(3px)}
   <div class="nav-inner">
     <a class="brand" href="#top"><strong>刘铮</strong><span>Zheng Liu</span><i></i></a>
     <div class="nav-links">
-      <a href="#projects">个人项目</a>
-      <a href="#opensource">开源贡献</a>
-      <a href="#timeline">经历</a>
-      <a href="#stack">技术栈</a>
-      <a href="#contact">联系我</a>
+      <a href="#projects" data-en="Projects">个人项目</a>
+      <a href="#opensource" data-en="Open Source">开源贡献</a>
+      <a href="#timeline" data-en="Experience">经历</a>
+      <a href="#stack" data-en="Tech Stack">技术栈</a>
+      <a href="#contact" data-en="Contact">联系我</a>
     </div>
     <div class="nav-actions">
       <a class="gh-link" href="https://github.com/dasGringuen/assetto_corsa_gym" target="_blank" rel="noopener">GitHub ↗</a>
-      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换明暗主题">☾</button>
+      <button class="icon-btn" id="lang-toggle" type="button" aria-label="Switch language">EN</button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle theme">☾</button>
     </div>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="avatar" role="img" aria-label="赛车第一视角截图"></div>
-  <h1>你好，我是<em>刘铮</em></h1>
-  <p class="lines">
+  <img class="portrait" src="assets/avatar.jpg" alt="刘铮">  <h1 data-en="Hello, I'm <em>Zheng Liu</em>">你好，我是<em>刘铮</em></h1>
+  <p class="lines" data-en="M.Sc. Automotive Systems at <strong>TU Berlin</strong> (autonomous driving / control)<br>I build vision-based RL agents that race at the limit using only a front-view camera and the car's own state.<br>Also MPC trajectory tracking and VLA.">
     柏林工业大学 · <strong>汽车系统硕士在读</strong>（自动驾驶 / 控制）<br>
     做自动驾驶赛车的强化学习：只靠前视相机和车辆自身状态，在抓地极限附近跑出最快圈。<br>
     也做 MPC 轨迹跟踪与 VLA。
   </p>
-  <a class="mail" href="mailto:18511460735@163.com">18511460735@163.com</a>
+  <div class="contact-line">
+    <a href="mailto:18511460735@163.com">18511460735@163.com</a>
+    <a href="tel:+8618511460735">+86 185 1146 0735</a>
+  </div>
+  <p class="seeking" data-en="Open to roles in VLA and robot learning.">求职方向：VLA / 机器人强化学习</p>
 </header>
 
 <section class="section" id="projects">
   <div class="section-head">
-    <h2>个人项目</h2>
-    <p>同一个问题的两面：车在极限附近该如何感知、决策与跟踪。</p>
+    <h2 data-en="Projects">个人项目</h2>
+    <p data-en="Two sides of the same question: how a car should perceive, decide and track at the limit.">同一个问题的两面：车在极限附近该如何感知、决策与跟踪。</p>
   </div>
   <div class="grid-2">
     <article class="card">
@@ -262,11 +267,16 @@ dialog::backdrop{background:rgba(8,12,20,.55);backdrop-filter:blur(3px)}
         <img src="assets/rl.png" alt="Assetto Corsa 中的方程式赛车第一视角截图">
       </div>
       <div class="card-body">
-        <span class="kicker">硕士论文 · 2026</span>
-        <h3>视觉端到端赛车决策与控制</h3>
-        <p>64×64 前视图像加 25 维车辆状态，直接输出转向、油门与制动。几何监督预训练 41,793 对图像；非对称 Actor–Critic 让 critic 只在训练期看赛道几何；TQC 分位 critic 抑制 Q 值高估。</p>
-        <div class="tags"><span>强化学习</span><span>TQC</span><span>非对称 Actor–Critic</span><span>视觉预训练</span><span>TensorRT</span></div>
-        <button class="more" data-open="dlg-rl" type="button">查看详情 →</button>
+        <span class="kicker" data-en="Master's thesis · 2026">硕士论文 · 2026</span>
+        <h3 data-en="Vision-based end-to-end racing">视觉端到端赛车决策与控制</h3>
+        <p data-en="A 64×64 front-view image and a 25-D vehicle state map directly to steering, throttle and brake. A geometry-supervised backbone is pretrained on 41,793 image–label pairs; an asymmetric actor–critic gives the critic track geometry only during training; a TQC quantile critic curbs Q-value overestimation.">64×64 前视图像加 25 维车辆状态，直接输出转向、油门与制动。几何监督预训练 41,793 对图像；非对称 Actor–Critic 让 critic 只在训练期看赛道几何；TQC 分位 critic 抑制 Q 值高估。</p>
+        <div class="tags">
+          <span data-en="RL">强化学习</span><span>TQC</span>
+          <span data-en="Asymmetric Actor–Critic">非对称 Actor–Critic</span>
+          <span data-en="Visual pretraining">视觉预训练</span><span>TensorRT</span>
+        </div>
+        <button class="more" data-open="dlg-rl" type="button" data-en="View details →">查看详情 →</button>
+        <a class="repo" href="https://github.com/3148033924-collab/assetto-corsa-tqc" target="_blank" rel="noopener" data-en="Code ↗">代码 ↗</a>
       </div>
     </article>
     <article class="card">
@@ -275,11 +285,14 @@ dialog::backdrop{background:rgba(8,12,20,.55);backdrop-filter:blur(3px)}
         <span class="credit">Photo: Tiesto1306 · CC BY-SA 4.0</span>
       </div>
       <div class="card-body">
-        <span class="kicker">研究项目 · 2025–2026</span>
-        <h3>分层 iLMPC 轨迹规划与控制</h3>
-        <p>上层模型生成参考路径，下层以 25 Hz 完成速度规划与轨迹跟踪。QP 单次求解约 8.3 ms，代价函数包含轮胎组合滑移与转向速率约束。</p>
-        <div class="tags"><span>MPC</span><span>iLMPC</span><span>QP</span><span>轨迹跟踪</span></div>
-        <button class="more" data-open="dlg-mpc" type="button">查看详情 →</button>
+        <span class="kicker" data-en="Research project · 2025–2026">研究项目 · 2025–2026</span>
+        <h3 data-en="Hierarchical iLMPC planning and control">分层 iLMPC 轨迹规划与控制</h3>
+        <p data-en="An upper layer generates the reference path; a 25 Hz lower layer handles speed planning and tracking. The QP solves in about 8.3 ms with combined-slip tyre and steering-rate constraints.">上层模型生成参考路径，下层以 25 Hz 完成速度规划与轨迹跟踪。QP 单次求解约 8.3 ms，代价函数包含轮胎组合滑移与转向速率约束。</p>
+        <div class="tags">
+          <span>MPC</span><span>iLMPC</span><span>QP</span>
+          <span data-en="Trajectory tracking">轨迹跟踪</span>
+        </div>
+        <button class="more" data-open="dlg-mpc" type="button" data-en="View details →">查看详情 →</button>
       </div>
     </article>
   </div>
@@ -287,18 +300,18 @@ dialog::backdrop{background:rgba(8,12,20,.55);backdrop-filter:blur(3px)}
 
 <section class="section" id="opensource">
   <div class="section-head">
-    <h2>开源贡献</h2>
-    <p>站在开源仿真栈上，也把改动与复现留在里面。</p>
+    <h2 data-en="Open Source">开源贡献</h2>
+    <p data-en="Standing on an open simulator stack — and leaving the changes and reproductions in it.">站在开源仿真栈上，也把改动与复现留在里面。</p>
   </div>
   <div class="grid-2">
     <article class="os-card">
-      <h3>assetto_corsa_gym（工作分支）</h3>
-      <p>在开源仿真栈上加入非对称观测（Actor 25 维 / Critic 552 维）、531 维赛道点、Phase-1 视觉 backbone 与 TQC 分位 critic；DDPG、SAC、TQC 与 iLMPC 基线在同一评估协议下复现。</p>
-      <a href="https://github.com/dasGringuen/assetto_corsa_gym" target="_blank" rel="noopener">代码仓库 ↗</a>
+      <h3 data-en="assetto_corsa_gym (working branch)">assetto_corsa_gym（工作分支）</h3>
+      <p data-en="The open simulator stack extended with asymmetric observations (25-D actor / 552-D critic), 531-D course points, a phase-1 visual backbone and a TQC quantile critic; DDPG, SAC, TQC and iLMPC baselines reproduced under one evaluation protocol.">在开源仿真栈上加入非对称观测（Actor 25 维 / Critic 552 维）、531 维赛道点、Phase-1 视觉 backbone 与 TQC 分位 critic；DDPG、SAC、TQC 与 iLMPC 基线在同一评估协议下复现。</p>
+      <a href="https://github.com/dasGringuen/assetto_corsa_gym" target="_blank" rel="noopener" data-en="Repository ↗">代码仓库 ↗</a>
     </article>
     <article class="os-card">
-      <h3>基线复现与评估</h3>
-      <p>按参考论文复现 DDPG、SAC、TQC 与 iLMPC，统一赛道、预算、切圈与计时口径；复现过程中整理的数据与脚本用于论文的全部对照实验。</p>
+      <h3 data-en="Baseline reproduction and evaluation">基线复现与评估</h3>
+      <p data-en="DDPG, SAC, TQC and iLMPC reproduced from the reference theses with one track, one budget and one lap-timing protocol; the data and scripts supported every comparison in the thesis.">按参考论文复现 DDPG、SAC、TQC 与 iLMPC，统一赛道、预算、切圈与计时口径；复现过程中整理的数据与脚本用于论文的全部对照实验。</p>
       <div class="tags"><span>DDPG</span><span>SAC</span><span>TQC</span><span>iLMPC</span></div>
     </article>
   </div>
@@ -306,65 +319,65 @@ dialog::backdrop{background:rgba(8,12,20,.55);backdrop-filter:blur(3px)}
 
 <section class="section" id="timeline">
   <div class="section-head">
-    <h2>经历</h2>
+    <h2 data-en="Experience">经历</h2>
   </div>
   <ol class="timeline">
     <li>
       <time>2026.04 — 2026.11</time>
-      <h3>硕士论文 · 视觉端到端赛车强化学习</h3>
-      <p>柏林工业大学。几何监督视觉预训练、非对称 Actor–Critic、TQC/SAC/DDPG 对照、圈速分解与完成性测试；ONNX / TensorRT 部署。</p>
+      <h3 data-en="Master's thesis · Vision-based RL for autonomous racing">硕士论文 · 视觉端到端赛车强化学习</h3>
+      <p data-en="TU Berlin. Geometry-supervised visual pretraining, asymmetric actor–critic, TQC/SAC/DDPG comparison, lap-time decomposition and completion test; ONNX / TensorRT deployment.">柏林工业大学。几何监督视觉预训练、非对称 Actor–Critic、TQC/SAC/DDPG 对照、圈速分解与完成性测试；ONNX / TensorRT 部署。</p>
     </li>
     <li>
       <time>2025.09 — 2026.03</time>
-      <h3>研究项目 · 分层 iLMPC 赛车控制</h3>
-      <p>参考路径生成与 25 Hz 极限工况轨迹跟踪；QP 求解、轮胎与转向速率约束、闭环评测。</p>
+      <h3 data-en="Research project · Hierarchical iLMPC racing control">研究项目 · 分层 iLMPC 赛车控制</h3>
+      <p data-en="Reference path generation and 25 Hz tracking at the limit; QP solver, tyre and steering-rate constraints, closed-loop evaluation.">参考路径生成与 25 Hz 极限工况轨迹跟踪；QP 求解、轮胎与转向速率约束、闭环评测。</p>
     </li>
     <li>
       <time>2025.06 — 2025.08</time>
-      <h3>自动驾驶实习生 · 图森未来（Apollo 4.0）</h3>
-      <p>车道级路径规划与 BEV 特征；模仿学习与 Data Loop 工具；VLA / 多模态的 SFT 与偏好后训练实验。</p>
+      <h3 data-en="Autonomous driving intern · TuSimple (Apollo 4.0)">自动驾驶实习生 · 图森未来（Apollo 4.0）</h3>
+      <p data-en="Lane-level planning and BEV features; imitation learning and data-loop tooling; VLA / multimodal SFT and preference post-training experiments.">车道级路径规划与 BEV 特征；模仿学习与 Data Loop 工具；VLA / 多模态的 SFT 与偏好后训练实验。</p>
     </li>
     <li>
       <time>2024.10 — 2027.01</time>
-      <h3>柏林工业大学 · 汽车系统硕士</h3>
-      <p>自动驾驶与控制方向，GPA 2.3（德国制，1.0 为最好）。</p>
+      <h3 data-en="M.Sc. Automotive Systems · TU Berlin">柏林工业大学 · 汽车系统硕士</h3>
+      <p data-en="Automated driving and control. GPA 2.3 on the German scale (1.0 best).">自动驾驶与控制方向，GPA 2.3（德国制，1.0 为最好）。</p>
     </li>
     <li>
       <time>2020.09 — 2024.06</time>
-      <h3>北京理工大学 · 车辆工程本科</h3>
-      <p>车辆动力学、电子与控制，GPA 3.4 / 4.0。</p>
+      <h3 data-en="B.Eng. Vehicle Engineering · Beijing Institute of Technology">北京理工大学 · 车辆工程本科</h3>
+      <p data-en="Vehicle dynamics, electronics and control. GPA 3.4 / 4.0.">车辆动力学、电子与控制，GPA 3.4 / 4.0。</p>
     </li>
   </ol>
 </section>
 
 <section class="section" id="stack">
   <div class="section-head">
-    <h2>技术栈</h2>
+    <h2 data-en="Tech Stack">技术栈</h2>
   </div>
   <div class="stack-grid">
     <div class="stack-card">
-      <h3>强化学习</h3>
-      <div class="tags"><span>TQC</span><span>SAC</span><span>DDPG</span><span>PPO / GRPO（原型）</span></div>
+      <h3 data-en="Reinforcement learning">强化学习</h3>
+      <div class="tags"><span>TQC</span><span>SAC</span><span>DDPG</span><span data-en="PPO / GRPO (prototype)">PPO / GRPO（原型）</span></div>
     </div>
     <div class="stack-card">
-      <h3>感知与表征</h3>
-      <div class="tags"><span>CNN 监督预训练</span><span>多模态融合</span><span>BEV</span></div>
+      <h3 data-en="Perception & representation">感知与表征</h3>
+      <div class="tags"><span data-en="CNN supervised pretraining">CNN 监督预训练</span><span data-en="Multimodal fusion">多模态融合</span><span>BEV</span></div>
     </div>
     <div class="stack-card">
-      <h3>控制</h3>
-      <div class="tags"><span>MPC</span><span>iLMPC</span><span>QP</span><span>车辆动力学</span></div>
+      <h3 data-en="Control">控制</h3>
+      <div class="tags"><span>MPC</span><span>iLMPC</span><span>QP</span><span data-en="Vehicle dynamics">车辆动力学</span></div>
     </div>
     <div class="stack-card">
-      <h3>工程与语言</h3>
+      <h3 data-en="Engineering & languages">工程与语言</h3>
       <div class="tags"><span>PyTorch</span><span>CUDA</span><span>ONNX</span><span>TensorRT</span><span>Python</span><span>C/C++</span><span>MATLAB / Simulink</span></div>
     </div>
   </div>
 </section>
 
 <section class="contact" id="contact">
-  <h2>聊聊赛车、强化学习或 VLA</h2>
-  <p>开放自动驾驶、强化学习与 VLA 方向的岗位机会。</p>
-  <a class="mail-btn" href="mailto:18511460735@163.com">发送邮件</a>
+  <h2 data-en="Let's talk racing, RL or VLA">聊聊赛车、强化学习或 VLA</h2>
+  <p data-en="Open to roles in autonomous driving, reinforcement learning and VLA.">开放自动驾驶、强化学习与 VLA 方向的岗位机会。</p>
+  <a class="mail-btn" href="mailto:18511460735@163.com" data-en="Send an email">发送邮件</a>
   <div class="links">
     <a href="https://github.com/dasGringuen/assetto_corsa_gym" target="_blank" rel="noopener">GitHub ↗</a>
     <span>Berlin, Germany</span>
@@ -373,58 +386,89 @@ dialog::backdrop{background:rgba(8,12,20,.55);backdrop-filter:blur(3px)}
 </section>
 
 <footer>
-  <span>© 2026 刘铮 Zheng Liu</span>
-  <span>MPC 卡片照片：Tiesto1306, CC BY-SA 4.0, via Wikimedia Commons</span>
+  <span data-en="© 2026 Zheng Liu">© 2026 刘铮 Zheng Liu</span>
+  <span data-en="MPC card photo: Tiesto1306, CC BY-SA 4.0, via Wikimedia Commons">MPC 卡片照片：Tiesto1306, CC BY-SA 4.0, via Wikimedia Commons</span>
 </footer>
 
 <dialog id="dlg-rl">
   <div class="dialog-head">
-    <h3>视觉端到端赛车决策与控制</h3>
+    <h3 data-en="Vision-based end-to-end racing">视觉端到端赛车决策与控制</h3>
     <button class="close" type="button" aria-label="关闭">×</button>
   </div>
   <div class="dialog-body">
-    <p>硕士论文项目。目标是在 Assetto Corsa 中只用车载观测完成极限驾驶：输入为 64×64 前视图像与 25 维车辆状态，输出转向、油门、制动。</p>
+    <p data-en="Master's thesis. The goal is limit driving in Assetto Corsa from onboard observations only: a 64×64 front-view image and a 25-D vehicle state map to steering, throttle and brake.">硕士论文项目。目标是在 Assetto Corsa 中只用车载观测完成极限驾驶：输入为 64×64 前视图像与 25 维车辆状态，输出转向、油门、制动。</p>
     <ul>
-      <li>视觉预训练：4 层卷积 + 8192→512→128 投影头，24 维赛道几何标签，41,793 对图像；卷积冻结、投影头微调。</li>
-      <li>非对称 Actor–Critic：Critic 训练期额外使用 532 维赛道几何，部署时随 critic 一起移除；策略不依赖全局地图或定位。</li>
-      <li>TQC：3 个 critic × 25 分位，目标中丢弃最高 2 个分位；统一预算下与 SAC、DDPG 对照。</li>
-      <li>评估：圈速、分段用时、速度剖面、转向与横向偏差、三次尝试的完成性测试。</li>
+      <li data-en="Visual pretraining: 4-layer CNN + 8192→512→128 projection head, 24 geometric labels, 41,793 pairs; convolutions frozen, projection head fine-tuned.">视觉预训练：4 层卷积 + 8192→512→128 投影头，24 维赛道几何标签，41,793 对图像；卷积冻结、投影头微调。</li>
+      <li data-en="Asymmetric actor–critic: the critic additionally uses 532-D track geometry during training and drops it at deployment; the policy needs no global map or localisation.">非对称 Actor–Critic：Critic 训练期额外使用 532 维赛道几何，部署时随 critic 一起移除；策略不依赖全局地图或定位。</li>
+      <li data-en="TQC: 3 critics × 25 quantiles, the top 2 quantiles dropped in the target; compared with SAC and DDPG under one budget.">TQC：3 个 critic × 25 分位，目标中丢弃最高 2 个分位；统一预算下与 SAC、DDPG 对照。</li>
+      <li data-en="Evaluation: lap time, section times, speed profiles, steering and lateral gap, and a three-attempt completion test.">评估：圈速、分段用时、速度剖面、转向与横向偏差、三次尝试的完成性测试。</li>
     </ul>
-    <p class="result">结果：TQC 最佳圈速 85.03 s，SAC 87.14 s，DDPG 93.77 s；三次尝试 12 个计时圈零出界；TensorRT FP16 单帧约 10 ms，满足 25 Hz 闭环。</p>
+    <p class="result" data-en="Results: TQC best lap 85.03 s, SAC 87.14 s, DDPG 93.77 s; 12 timed laps across three attempts with zero off-track; TensorRT FP16 at about 10 ms per frame, 25 Hz closed loop.">结果：TQC 最佳圈速 85.03 s，SAC 87.14 s，DDPG 93.77 s；三次尝试 12 个计时圈零出界；TensorRT FP16 单帧约 10 ms，满足 25 Hz 闭环。</p>
+    <a class="repo" href="https://github.com/3148033924-collab/assetto-corsa-tqc" target="_blank" rel="noopener" data-en="Code repository ↗">代码仓库 ↗</a>
   </div>
 </dialog>
 
 <dialog id="dlg-mpc">
   <div class="dialog-head">
-    <h3>分层 iLMPC 轨迹规划与控制</h3>
+    <h3 data-en="Hierarchical iLMPC planning and control">分层 iLMPC 轨迹规划与控制</h3>
     <button class="close" type="button" aria-label="关闭">×</button>
   </div>
   <div class="dialog-body">
-    <p>研究项目。上层模型生成参考路径，下层在 25 Hz 控制周期内完成速度规划与轨迹跟踪，形成“规划 + 控制”的分层结构。</p>
+    <p data-en="Research project. An upper layer generates the reference path; a 25 Hz lower layer performs speed planning and trajectory tracking.">研究项目。上层模型生成参考路径，下层在 25 Hz 控制周期内完成速度规划与轨迹跟踪，形成“规划 + 控制”的分层结构。</p>
     <ul>
-      <li>跟踪控制器基于车辆动力学模型，代价函数联合惩罚横向误差、航向误差与控制增量。</li>
-      <li>约束包含轮胎组合滑移、转向速率与执行器范围；QP 单次求解约 8.3 ms。</li>
-      <li>闭环评测覆盖圈速、横向误差、控制平滑性与最高速度。</li>
+      <li data-en="The tracking controller uses a vehicle dynamics model and penalises lateral error, heading error and control increments.">跟踪控制器基于车辆动力学模型，代价函数联合惩罚横向误差、航向误差与控制增量。</li>
+      <li data-en="Constraints include combined tyre slip, steering rate and actuator limits; the QP solves in about 8.3 ms.">约束包含轮胎组合滑移、转向速率与执行器范围；QP 单次求解约 8.3 ms。</li>
+      <li data-en="Closed-loop evaluation covers lap time, lateral error, control smoothness and top speed.">闭环评测覆盖圈速、横向误差、控制平滑性与最高速度。</li>
     </ul>
-    <p class="result">结果：圈速 88.74 s，横向误差 0.43 m，最高速度 312 km/h。</p>
+    <p class="result" data-en="Results: 88.74 s lap, 0.43 m lateral error, 312 km/h top speed.">结果：圈速 88.74 s，横向误差 0.43 m，最高速度 312 km/h。</p>
   </div>
 </dialog>
 
 <script>
 (function(){
   var root=document.documentElement;
+
+  /* theme */
   try{var t=localStorage.getItem('theme'); if(t){root.dataset.theme=t;}}catch(e){}
   if(location.search.indexOf('theme=dark')>=0){root.dataset.theme='dark';}
-  var btn=document.getElementById('theme-toggle');
-  function sync(){ if(btn){ btn.textContent = root.dataset.theme==='dark' ? '☀' : '☾'; } }
-  if(btn){
-    btn.addEventListener('click',function(){
+  var themeBtn=document.getElementById('theme-toggle');
+  function syncTheme(){ if(themeBtn){ themeBtn.textContent = root.dataset.theme==='dark' ? '☀' : '☾'; } }
+  if(themeBtn){
+    themeBtn.addEventListener('click',function(){
       root.dataset.theme = root.dataset.theme==='dark' ? 'light' : 'dark';
       try{localStorage.setItem('theme',root.dataset.theme);}catch(e){}
-      sync();
+      syncTheme();
     });
   }
-  sync();
+  syncTheme();
+
+  /* language */
+  var nodes=document.querySelectorAll('[data-en]');
+  nodes.forEach(function(el){ el.setAttribute('data-zh', el.innerHTML); });
+  var langBtn=document.getElementById('lang-toggle');
+  function setLang(lang){
+    var en = lang==='en';
+    root.lang = en ? 'en' : 'zh-CN';
+    nodes.forEach(function(el){
+      el.innerHTML = en ? el.getAttribute('data-en') : el.getAttribute('data-zh');
+    });
+    if(langBtn){ langBtn.textContent = en ? '中' : 'EN'; }
+    document.title = en
+      ? 'Zheng Liu — Autonomous Racing · RL · MPC'
+      : '刘铮 Zheng Liu — 自动驾驶赛车 · 强化学习 · MPC';
+    try{localStorage.setItem('lang', en ? 'en' : 'zh');}catch(e){}
+  }
+  var savedLang='zh';
+  try{ savedLang = localStorage.getItem('lang') || 'zh'; }catch(e){}
+  if(location.search.indexOf('lang=en')>=0){ savedLang='en'; }
+  setLang(savedLang);
+  if(langBtn){
+    langBtn.addEventListener('click',function(){
+      setLang(root.lang==='en' ? 'zh' : 'en');
+    });
+  }
+
+  /* dialogs */
   document.querySelectorAll('[data-open]').forEach(function(b){
     b.addEventListener('click',function(){
       var d=document.getElementById(b.getAttribute('data-open'));
