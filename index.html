@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>刘铮 Zheng Liu — 自动驾驶赛车 · 强化学习 · MPC</title>
-<meta name="description" content="刘铮，柏林工业大学汽车系统硕士在读。自动驾驶赛车强化学习、非对称 Actor-Critic 与 TQC、MPC 轨迹跟踪。">
+<meta name="description" content="刘铮，柏林工业大学自动驾驶算法硕士在读。自动驾驶赛车强化学习、非对称 Actor-Critic 与 TQC、MPC 轨迹跟踪与 VLA。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' text-anchor='middle' fill='white'%3EZ%3C/text%3E%3C/svg%3E">
@@ -144,6 +144,18 @@ button{font:inherit}
 .card .repo{margin-top:.15rem;font-size:.8rem;color:var(--muted);text-decoration:none;width:fit-content;border-bottom:1px solid var(--line)}
 .card .repo:hover{color:var(--accent);border-color:var(--accent)}
 
+/* results */
+.results{
+  margin-top:1.4rem;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:1.3rem 1.4rem 1.2rem;
+}
+.results-head{margin-bottom:1rem;display:flex;flex-direction:column;gap:.35rem}
+.results-head p{margin:0;color:var(--muted);font-size:.86rem}
+.results-grid{display:grid;grid-template-columns:1fr;gap:1.1rem}
+.results-grid figure{margin:0}
+.results-grid img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.results-grid figcaption{margin-top:.55rem;font-size:.78rem;color:var(--muted);line-height:1.65}
+
 /* open source */
 .os-card{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
@@ -196,7 +208,7 @@ footer{
 dialog{
   border:1px solid var(--line);border-radius:var(--radius);padding:0;
   max-width:620px;width:calc(100% - 2rem);background:var(--surface);color:var(--text);
-  box-shadow:0 30px 80px rgba(0,0,0,.35);
+  box-shadow:0 30px 80px rgba(0,0,0,.35);max-height:88vh;overflow:auto;
 }
 dialog::backdrop{background:rgba(8,12,20,.55);backdrop-filter:blur(3px)}
 .dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.3rem 1.4rem .6rem}
@@ -210,7 +222,7 @@ dialog::backdrop{background:rgba(8,12,20,.55);backdrop-filter:blur(3px)}
 .close:hover{color:var(--text)}
 
 @media (max-width:860px){
-  .grid-2,.stack-grid{grid-template-columns:1fr}
+  .grid-2,.stack-grid,.results-grid{grid-template-columns:1fr}
   .nav-links a:nth-child(4),.nav-links a:nth-child(5){display:none}
   .hero{padding-top:3.4rem}
   .portrait{width:170px}
@@ -244,8 +256,8 @@ dialog::backdrop{background:rgba(8,12,20,.55);backdrop-filter:blur(3px)}
 
 <header class="hero" id="top">
   <img class="portrait" src="assets/avatar.jpg" alt="刘铮">  <h1 data-en="Hello, I'm <em>Zheng Liu</em>">你好，我是<em>刘铮</em></h1>
-  <p class="lines" data-en="M.Sc. Automotive Systems at <strong>TU Berlin</strong> (autonomous driving / control)<br>I build vision-based RL agents that race at the limit using only a front-view camera and the car's own state.<br>Also MPC trajectory tracking and VLA.">
-    柏林工业大学 · <strong>汽车系统硕士在读</strong>（自动驾驶 / 控制）<br>
+  <p class="lines" data-en="M.Sc. in <strong>Autonomous Driving Algorithms</strong> at TU Berlin<br>I build vision-based RL agents that race at the limit using only a front-view camera and the car's own state.<br>Also MPC trajectory tracking and VLA.">
+    柏林工业大学 · <strong>自动驾驶算法硕士在读</strong><br>
     做自动驾驶赛车的强化学习：只靠前视相机和车辆自身状态，在抓地极限附近跑出最快圈。<br>
     也做 MPC 轨迹跟踪与 VLA。
   </p>
@@ -269,11 +281,11 @@ dialog::backdrop{background:rgba(8,12,20,.55);backdrop-filter:blur(3px)}
       <div class="card-body">
         <span class="kicker" data-en="Master's thesis · 2026">硕士论文 · 2026</span>
         <h3 data-en="Vision-based end-to-end racing">视觉端到端赛车决策与控制</h3>
-        <p data-en="A 64×64 front-view image and a 25-D vehicle state map directly to steering, throttle and brake. A geometry-supervised backbone is pretrained on 41,793 image–label pairs; an asymmetric actor–critic gives the critic track geometry only during training; a TQC quantile critic curbs Q-value overestimation.">64×64 前视图像加 25 维车辆状态，直接输出转向、油门与制动。几何监督预训练 41,793 对图像；非对称 Actor–Critic 让 critic 只在训练期看赛道几何；TQC 分位 critic 抑制 Q 值高估。</p>
+        <p data-en="A 64×64 front-view image and a 25-D vehicle state map directly to steering, throttle and brake. A geometry-supervised backbone is pretrained on 41,793 image–label pairs; an asymmetric actor–critic gives the critic track geometry only during training; a TQC quantile critic curbs Q-value overestimation; a language-conditioned VLA interface (vision + language + state → action/trajectory) extends the same stack.">64×64 前视图像加 25 维车辆状态，直接输出转向、油门与制动。几何监督预训练 41,793 对图像；非对称 Actor–Critic 让 critic 只在训练期看赛道几何；TQC 分位 critic 抑制 Q 值高估；并扩展语言条件的 VLA 接口（视觉 + 语言 + 状态 → 动作/轨迹）。</p>
         <div class="tags">
           <span data-en="RL">强化学习</span><span>TQC</span>
           <span data-en="Asymmetric Actor–Critic">非对称 Actor–Critic</span>
-          <span data-en="Visual pretraining">视觉预训练</span><span>TensorRT</span>
+          <span data-en="Visual pretraining">视觉预训练</span><span>TensorRT</span><span>VLA</span>
         </div>
         <button class="more" data-open="dlg-rl" type="button" data-en="View details →">查看详情 →</button>
         <a class="repo" href="https://github.com/3148033924-collab/assetto-corsa-tqc" target="_blank" rel="noopener" data-en="Code ↗">代码 ↗</a>
@@ -282,7 +294,6 @@ dialog::backdrop{background:rgba(8,12,20,.55);backdrop-filter:blur(3px)}
     <article class="card">
       <div class="card-media">
         <img src="assets/mpc.jpg" alt="赛道上的方程式赛车，用于 MPC 轨迹跟踪项目示意图">
-        <span class="credit">Photo: Tiesto1306 · CC BY-SA 4.0</span>
       </div>
       <div class="card-body">
         <span class="kicker" data-en="Research project · 2025–2026">研究项目 · 2025–2026</span>
@@ -295,6 +306,23 @@ dialog::backdrop{background:rgba(8,12,20,.55);backdrop-filter:blur(3px)}
         <button class="more" data-open="dlg-mpc" type="button" data-en="View details →">查看详情 →</button>
       </div>
     </article>
+  </div>
+
+  <div class="results">
+    <div class="results-head">
+      <span class="kicker" data-en="Results · off-policy TQC">结果 · off-policy TQC</span>
+      <p data-en="TQC's quantile critic (off-policy, 3 critics × 25 quantiles) against SAC and DDPG: same track, same training budget, same evaluation protocol.">TQC 的分位 critic（off-policy，3 个 critic × 25 分位）与 SAC、DDPG 在同一赛道、同一训练预算与同一评估协议下的对比。</p>
+    </div>
+    <div class="results-grid">
+      <figure>
+        <img src="assets/result_training_curve.png" alt="TQC、SAC、DDPG 的训练累计奖励曲线">
+        <figcaption data-en="Cumulative reward during training. TQC rises earlier and reaches the highest plateau; the shaded band is the episode-to-episode spread.">训练期累计奖励。TQC 上升更早、平台更高；阴影为 episode 间波动范围。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/result_speed_profiles.png" alt="最快圈沿赛道进度的速度曲线对比">
+        <figcaption data-en="Speed along the fastest lap. TQC (red) holds higher minimum corner speeds than SAC and DDPG and stays closest to the AI reference.">最快圈沿赛道进度的速度曲线。TQC（红）在弯心的最低速度高于 SAC 与 DDPG，整体最接近 AI 参考圈。</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -328,19 +356,19 @@ dialog::backdrop{background:rgba(8,12,20,.55);backdrop-filter:blur(3px)}
       <p data-en="TU Berlin. Geometry-supervised visual pretraining, asymmetric actor–critic, TQC/SAC/DDPG comparison, lap-time decomposition and completion test; ONNX / TensorRT deployment.">柏林工业大学。几何监督视觉预训练、非对称 Actor–Critic、TQC/SAC/DDPG 对照、圈速分解与完成性测试；ONNX / TensorRT 部署。</p>
     </li>
     <li>
+      <time>2026.06 — 2026.12</time>
+      <h3 data-en="Data intern, intelligent driving &amp; embodied AI · Liangdao Intelligence (Agile Robots)">智能驾驶与具身智能数据实习生 · 亮道智能（母公司 Agile Robots）</h3>
+      <p data-en="Built scenario and hard-case mining for long-tail situations; assembled multimodal data pipelines spanning images, vehicle state, trajectories and language instructions; worked on VLM/VLA data quality, SFT and preference post-training; used closed-loop simulation to drive algorithm deployment and high-value sample return.">搭建场景挖掘与困难样本机制，覆盖拥挤路口、特殊天气等长尾场景；构建图像、车辆状态、轨迹与语言指令的多模态数据 pipeline；负责 VLM/VLA 数据质量、SFT 与偏好后训练；以闭环仿真评测推动算法落地与高价值样本回流。</p>
+    </li>
+    <li>
       <time>2025.09 — 2026.03</time>
       <h3 data-en="Research project · Hierarchical iLMPC racing control">研究项目 · 分层 iLMPC 赛车控制</h3>
       <p data-en="Reference path generation and 25 Hz tracking at the limit; QP solver, tyre and steering-rate constraints, closed-loop evaluation.">参考路径生成与 25 Hz 极限工况轨迹跟踪；QP 求解、轮胎与转向速率约束、闭环评测。</p>
     </li>
     <li>
-      <time>2025.06 — 2025.08</time>
-      <h3 data-en="Autonomous driving intern · TuSimple (Apollo 4.0)">自动驾驶实习生 · 图森未来（Apollo 4.0）</h3>
-      <p data-en="Lane-level planning and BEV features; imitation learning and data-loop tooling; VLA / multimodal SFT and preference post-training experiments.">车道级路径规划与 BEV 特征；模仿学习与 Data Loop 工具；VLA / 多模态的 SFT 与偏好后训练实验。</p>
-    </li>
-    <li>
       <time>2024.10 — 2027.01</time>
-      <h3 data-en="M.Sc. Automotive Systems · TU Berlin">柏林工业大学 · 汽车系统硕士</h3>
-      <p data-en="Automated driving and control. GPA 2.3 on the German scale (1.0 best).">自动驾驶与控制方向，GPA 2.3（德国制，1.0 为最好）。</p>
+      <h3 data-en="M.Sc. Autonomous Driving Algorithms · TU Berlin">柏林工业大学 · 自动驾驶算法硕士</h3>
+      <p data-en="Autonomous driving algorithms. GPA 2.3 on the German scale (1.0 best).">自动驾驶算法方向，GPA 2.3（德国制，1.0 为最好）。</p>
     </li>
     <li>
       <time>2020.09 — 2024.06</time>
@@ -357,7 +385,7 @@ dialog::backdrop{background:rgba(8,12,20,.55);backdrop-filter:blur(3px)}
   <div class="stack-grid">
     <div class="stack-card">
       <h3 data-en="Reinforcement learning">强化学习</h3>
-      <div class="tags"><span>TQC</span><span>SAC</span><span>DDPG</span><span data-en="PPO / GRPO (prototype)">PPO / GRPO（原型）</span></div>
+      <div class="tags"><span>TQC</span><span>SAC</span><span>DDPG</span><span data-en="PPO / GRPO (prototype)">PPO / GRPO（原型）</span><span data-en="VLA post-training">VLA 后训练</span></div>
     </div>
     <div class="stack-card">
       <h3 data-en="Perception & representation">感知与表征</h3>
@@ -404,6 +432,14 @@ dialog::backdrop{background:rgba(8,12,20,.55);backdrop-filter:blur(3px)}
       <li data-en="Evaluation: lap time, section times, speed profiles, steering and lateral gap, and a three-attempt completion test.">评估：圈速、分段用时、速度剖面、转向与横向偏差、三次尝试的完成性测试。</li>
     </ul>
     <p class="result" data-en="Results: TQC best lap 85.03 s, SAC 87.14 s, DDPG 93.77 s; 12 timed laps across three attempts with zero off-track; TensorRT FP16 at about 10 ms per frame, 25 Hz closed loop.">结果：TQC 最佳圈速 85.03 s，SAC 87.14 s，DDPG 93.77 s；三次尝试 12 个计时圈零出界；TensorRT FP16 单帧约 10 ms，满足 25 Hz 闭环。</p>
+    <p class="result" data-en="VLA extension (design and implementation in progress)">VLA 扩展（设计与实现中）</p>
+    <ul>
+      <li data-en="Interface: vision + language + vehicle state → action or trajectory. Instructions such as 'fast lap', 'conservative driving' or 'pit entry' condition the same scene and change the behaviour.">接口：视觉 + 语言 + 车辆状态 → 动作/轨迹；指令包括“高速完赛”“保守驾驶”“进站”，同一场景随指令改变行为。</li>
+      <li data-en="Architecture: the shared visual backbone feeds a text encoder (CLIP/LLM), a cross-modal fusion block (cross-attention or FiLM) and an action head (Gaussian, diffusion or flow matching) that can output trajectories directly.">架构：共享视觉 backbone + 文本编码器（CLIP/LLM）+ 跨模态融合（cross-attention / FiLM）+ 动作头（高斯、扩散或流匹配），可直接输出轨迹。</li>
+      <li data-en="Training: behaviour cloning / SFT cold start on instruction-labelled driving data; instruction-balanced sampling and condition dropout stop the policy from ignoring language; PPO/GRPO post-training on trajectory-level rewards (completion, progress, off-track/collision, smoothness).">训练：在带指令的驾驶数据上做行为克隆 / SFT 冷启动；指令平衡采样与条件 dropout 防止策略忽略语言；PPO/GRPO 以完赛率、进度、越界/碰撞、平滑性等轨迹级奖励做后训练。</li>
+      <li data-en="Capabilities and data loop: instruction following, behaviour switching in the same scene, generalisation to unseen instructions; offline pretraining → online rollout → reward evaluation → policy update.">能力与数据闭环：指令跟随、同场景行为切换、未见指令泛化；离线预训练 → 在线采样 → 奖励评估 → 策略更新。</li>
+      <li data-en="Business alignment: one task-conditioned interface for driving and embodied AI, reusing the simulator, evaluation and ONNX/TensorRT deployment stack.">业务对齐：驾驶与具身智能共用一套任务条件接口，复用仿真、评估与 ONNX/TensorRT 部署链路。</li>
+    </ul>
     <a class="repo" href="https://github.com/3148033924-collab/assetto-corsa-tqc" target="_blank" rel="noopener" data-en="Code repository ↗">代码仓库 ↗</a>
   </div>
 </dialog>
@@ -480,6 +516,11 @@ dialog::backdrop{background:rgba(8,12,20,.55);backdrop-filter:blur(3px)}
     if(c){ c.addEventListener('click',function(){ d.close(); }); }
     d.addEventListener('click',function(e){ if(e.target===d){ d.close(); } });
   });
+  var openParam=location.search.match(/open=(rl|mpc)/);
+  if(openParam){
+    var dlg=document.getElementById('dlg-'+openParam[1]);
+    if(dlg && dlg.showModal){ dlg.showModal(); }
+  }
 })();
 </script>
 </body>
